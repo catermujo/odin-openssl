@@ -84,7 +84,10 @@ VERSION: Version
 // #+vet redundancy public-api
 version_check :: proc "contextless" () {
     VERSION = Version(OpenSSL_version_num())
-    assert_contextless(VERSION.major == 3, "invalid OpenSSL library version, expected 3.x")
+    assert_contextless(
+        VERSION.major == 3 || VERSION.major == 4,
+        "invalid OpenSSL library version, expected 3.x or 4.x",
+    )
 }
 
 SSL_METHOD :: struct {}
